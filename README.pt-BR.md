@@ -1,7 +1,6 @@
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/LANG-ENGLISH-24292F?style=for-the-badge&logo=googletranslate&logoColor=white" alt="English" /></a>
-  &nbsp;
-  <a href="README.pt-BR.md"><img src="https://img.shields.io/badge/LANG-PORTUGU%C3%8AS%20(BR)-0969DA?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Português (BR)" /></a>
+<p align="right">
+  <a href="README.md"><img src="https://raw.githubusercontent.com/luci-jr/luci-jr/main/assets/profile/lang-en-idle.svg" width="118" alt="English" /></a>
+  <a href="README.pt-BR.md"><img src="https://raw.githubusercontent.com/luci-jr/luci-jr/main/assets/profile/lang-pt-active.svg" width="118" alt="Português (BR)" /></a>
 </p>
 
 # 🏥 Med+Saúde — Portal do Beneficiário & Guia Médico Omnichannel
