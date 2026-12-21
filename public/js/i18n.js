@@ -112,8 +112,8 @@
       var textNodes = Array.from(el.childNodes).filter(function (n) { return n.nodeType === 3 && n.textContent.trim(); });
       textNodes.forEach(function (n) {
         if (!n._origPt) n._origPt = n.textContent;
-        var key = n._origPt.trim();
-        if (isEn && EN.navMap[key]) n.textContent = n._origPt.replace(key, EN.navMap[key]);
+        var norm = n._origPt.replace(/\s+/g, ' ').trim();
+        if (isEn && EN.navMap[norm]) n.textContent = EN.navMap[norm];
         else if (!isEn) n.textContent = n._origPt;
       });
     });
@@ -129,8 +129,22 @@
 
   function init() {
     capture();
+    var syncSelects = function () {
+      var isEn = localStorage.getItem(KEY) === 'en';
+      var e = document.querySelector('#select-especialidade option[value="todas"]');
+      var c = document.querySelector('#select-cidade option[value="todas"]');
+      if (e) e.textContent = isEn ? EN.allSpecialties : (ptCache.allSpecialties || 'Todas as Especialidades');
+      if (c) c.textContent = isEn ? EN.allCities : (ptCache.allCities || 'Todas as Cidades');
+    };
+    ['#select-especialidade', '#select-cidade'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el && window.MutationObserver) {
+        new MutationObserver(syncSelects).observe(el, { childList: true });
+      }
+    });
     var initial = localStorage.getItem(KEY) === 'en' ? 'en' : 'pt';
     apply(initial);
+    setTimeout(syncSelects, 400);
   }
 
   window.MedSaudeI18n = { apply: apply };
