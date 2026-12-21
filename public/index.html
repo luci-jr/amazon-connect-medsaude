@@ -149,7 +149,7 @@
   </style>
 
   <!-- Estilos Customizados & Design System (Angular + Ionic Tokens) -->
-  <link rel="stylesheet" href="./css/style.css?v=1795609652071">
+  <link rel="stylesheet" href="./css/style.css?v=1797882992762">
 </head>
 
 <body class="ion-app-root">
@@ -285,6 +285,12 @@
             aria-label="Aumentar tamanho da fonte">
             A+
           </button>
+        </div>
+
+        <!-- Seletor de Idioma PT / EN integrado ao Design System -->
+        <div class="font-accessibility-group" id="medsaude-lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" class="font-btn active" data-lang="pt" onclick="window.MedSaudeI18n && window.MedSaudeI18n.apply('pt')" aria-pressed="true" title="Português (BR)">PT</button>
+          <button type="button" class="font-btn" data-lang="en" onclick="window.MedSaudeI18n && window.MedSaudeI18n.apply('en')" aria-pressed="false" title="English">EN</button>
         </div>
 
 
@@ -2289,10 +2295,11 @@
   </button>
 
   <!-- Scripts da Aplicação (Arquitetura Angular Standalone + Ionic Runtime) -->
-  <script src="./js/data.js?v=1795609652071"></script>
-  <script src="./js/app.js?v=1795609652071"></script>
-  <script src="./js/chat-widget.js?v=1795609652071"></script>
-  <script type="module" src="./main.js?v=1795609652071"></script>
+  <script src="./js/data.js?v=1797882992762"></script>
+  <script src="./js/app.js?v=1797882992762"></script>
+  <script src="./js/chat-widget.js?v=1797882992762"></script>
+  <script type="module" src="./main.js?v=1797882992762"></script>
+  <script src="./js/i18n.js"></script>
 </body>
 
 </html>
