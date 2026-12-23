@@ -47,7 +47,23 @@ function toggleChatWidget() {
 function abrirChatWidget() {
   const panel = document.getElementById('chat-panel');
   const launcher = document.getElementById('chat-launcher');
-  if (!panel) return;
+  if (!panel) {
+    if (typeof window.abrirChatConnectMobile === 'function') {
+      window.abrirChatConnectMobile();
+      return;
+    }
+    const btnConnect = document.querySelector(
+      '#amazon-connect-open-widget-button, #amazon-connect-chat-button, div[id*="amazon-connect"] button, div[class*="acWidgetContainer"] button'
+    );
+    if (btnConnect) {
+      btnConnect.click();
+    } else if (typeof window.amazon_connect === 'function') {
+      try {
+        window.amazon_connect('open');
+      } catch (e) {}
+    }
+    return;
+  }
   chatAberto = true;
   panel.classList.remove('hidden');
   launcher?.classList.add('chat-open');
@@ -58,7 +74,9 @@ function abrirChatWidget() {
 
 function abrirChatComMensagem(texto) {
   abrirChatWidget();
-  enviarMensagemRapida(texto);
+  if (document.getElementById('chat-panel')) {
+    enviarMensagemRapida(texto);
+  }
 }
 
 function abrirChatComMedico(medicoId) {
@@ -66,7 +84,9 @@ function abrirChatComMedico(medicoId) {
   const medico = medicos.find(m => m.id === medicoId);
   if (!medico) return;
   abrirChatWidget();
-  enviarMensagemRapida(`Gostaria de agendar consulta com ${medico.nome} (${medico.especialidade} em ${medico.cidade})`);
+  if (document.getElementById('chat-panel')) {
+    enviarMensagemRapida(`Gostaria de agendar consulta com ${medico.nome} (${medico.especialidade} em ${medico.cidade})`);
+  }
 }
 
 function garantirMensagemAbertura() {

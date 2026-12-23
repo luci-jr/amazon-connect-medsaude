@@ -1389,6 +1389,4 @@ window.togglePitchTimer = togglePitchTimer;
 window.reiniciarPitchTimer = reiniciarPitchTimer;
 window.resetarPitchTimer = resetarPitchTimer;
 window.pararPitchTimer = pararPitchTimer;
-window.ocultarChatApresentacao = ocultarChatApresentacao;
-window.restaurarChatApresentacao = restaurarChatApresentacao;
 
