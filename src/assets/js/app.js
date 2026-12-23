@@ -1287,6 +1287,11 @@ function resetarPitchTimer(minutos = 10) {
 
 // 12.3 Pílula Oficial de Atendimento Mobile [ 🎧 Iara ]
 function abrirChatConnectMobile() {
+  // Contingência: se o painel da Iara (fallback) estiver ativo, abre ele
+  if (document.getElementById('chat-panel') && typeof window.abrirChatWidget === 'function') {
+    window.abrirChatWidget();
+    return;
+  }
   const btnConnect = document.querySelector(
     '#amazon-connect-open-widget-button, #amazon-connect-chat-button, div[id*="amazon-connect"] button, div[class*="acWidgetContainer"] button'
   );

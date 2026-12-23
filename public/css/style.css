@@ -5091,6 +5091,13 @@ div[class*="acWidgetContainer"] button:not(:first-of-type) {
   }
 }
 
+/* Fallback Iara no mobile: a pílula [ 🎧 Iara ] é o disparador; oculta o launcher redondo */
+@media (max-width: 768px) {
+  body.iara-fallback #chat-launcher.chat-launcher-btn {
+    display: none !important;
+  }
+}
+
 /* Quando oculto durante a apresentação */
 .chat-oculto-apresentacao {
   display: none !important;

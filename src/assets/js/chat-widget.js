@@ -542,7 +542,83 @@ function escaparHtml(str) {
   })[m]);
 }
 
+// =========================================================================
+// FALLBACK IARA: se o widget oficial do Amazon Connect não carregar
+// (instância offline, DNS inexistente, bloqueio de rede/adblock), injeta
+// o botão flutuante + painel da Iara com o motor NLU client-side.
+// =========================================================================
+const CONNECT_SCRIPT_ID = '61d62c6c-3dfc-411d-95a2-2d879f633b19';
+const CONNECT_BUTTON_SELECTOR =
+  '#amazon-connect-open-widget-button, #amazon-connect-chat-button, div[id*="amazon-connect"] button, div[class*="acWidgetContainer"] button';
+const CONNECT_TIMEOUT_MS = 6000;
+
+function connectWidgetRenderizado() {
+  return !!document.querySelector(CONNECT_BUTTON_SELECTOR);
+}
+
+function ativarChatFallbackIara(motivo) {
+  if (document.getElementById('chat-panel') || connectWidgetRenderizado()) return;
+  console.warn(`[Iara] Widget Amazon Connect indisponível (${motivo}). Ativando chat de contingência.`);
+
+  const wrapper = document.createElement('div');
+  wrapper.id = 'iara-fallback-root';
+  wrapper.innerHTML = `
+    <button type="button" class="chat-launcher-btn" id="chat-launcher" onclick="toggleChatWidget()" aria-label="Abrir Assistente Virtual Iara">
+      <div class="chat-launcher-inner">
+        <img src="./images/avatar-iara.jpg" alt="Iara - Assistente Virtual" class="chat-launcher-avatar">
+        <i class="fa-solid fa-xmark chat-launcher-close-icon"></i>
+        <span class="chat-launcher-pulse"></span>
+      </div>
+      <span class="chat-launcher-status-dot" title="Iara Online 24 Horas"></span>
+      <span class="chat-launcher-tooltip">Assistente Iara • IA Connect</span>
+    </button>
+    <div class="chat-widget-panel hidden" id="chat-panel" role="dialog" aria-label="Chat com a Iara">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-bot-avatar">
+            <img src="./images/avatar-iara.jpg" alt="Iara" class="chat-bot-avatar-img">
+          </div>
+          <div class="chat-bot-titles">
+            <h4>Iara</h4>
+            <p>Guia Médico Virtual &amp; Agendamento</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="chat-btn-icon" onclick="toggleChatWidget()" title="Minimizar" aria-label="Minimizar chat">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <form class="chat-input-bar" id="chat-form" onsubmit="tratarEnvioMensagem(event)">
+        <input type="text" id="chat-input" class="chat-input-field" placeholder="Digite uma dúvida ou especialidade..." autocomplete="off" aria-label="Mensagem para a Iara">
+        <button type="submit" class="chat-send-btn" title="Enviar Mensagem" aria-label="Enviar mensagem">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>`;
+  document.body.appendChild(wrapper);
+  document.body.classList.add('iara-fallback');
+}
+
+function monitorarWidgetConnect() {
+  const script = document.getElementById(CONNECT_SCRIPT_ID);
+  if (script) {
+    script.addEventListener('error', () => ativarChatFallbackIara('falha ao carregar script'));
+  }
+  setTimeout(() => {
+    if (!connectWidgetRenderizado()) ativarChatFallbackIara('timeout sem botão renderizado');
+  }, CONNECT_TIMEOUT_MS);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', monitorarWidgetConnect);
+} else {
+  monitorarWidgetConnect();
+}
+
 // Exportações Globais
+window.ativarChatFallbackIara = ativarChatFallbackIara;
 window.toggleChatWidget = toggleChatWidget;
 window.abrirChatWidget = abrirChatWidget;
 window.abrirChatComMensagem = abrirChatComMensagem;
